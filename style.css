@@ -122,6 +122,7 @@ body {
   justify-content: space-between;
   align-items: center;
   gap: 10px;
+  flex-wrap: wrap;
 }
 
 .top-bar h2 {
@@ -132,6 +133,7 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-wrap: wrap;
 }
 
 .status-badge {
@@ -140,6 +142,18 @@ body {
   border-radius: 999px;
   border: 1px solid var(--border);
   color: var(--muted);
+}
+
+.status-badge.ok {
+  background: #ecfdf5;
+  color: #047857;
+  border-color: #a7f3d0;
+}
+
+.status-badge.readonly {
+  background: #fef3c7;
+  color: #92400e;
+  border-color: #fde68a;
 }
 
 .container {
@@ -194,6 +208,11 @@ body {
   justify-content: center;
 }
 
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 .btn-sm {
   padding: 6px 12px;
   font-size: 0.85rem;
@@ -204,10 +223,22 @@ body {
   color: #fff;
 }
 
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+
 .btn-outline {
   background: transparent;
   color: var(--text);
   border: 1px solid var(--border);
+}
+
+.btn-danger {
+  background: #dc2626;
+  color: #fff;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  border-radius: 6px;
 }
 
 .btn-icon {
@@ -216,6 +247,12 @@ body {
   color: var(--muted);
   font-size: 1.2rem;
   cursor: pointer;
+}
+
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .app-footer {
@@ -320,21 +357,6 @@ input, select {
   font-size: 1rem;
 }
 
-/* ===== 第 2 步新增：記帳列表、圖表、篩選與切換樣式 ===== */
-.btn-group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.btn-danger {
-  background: #dc2626;
-  color: #fff;
-  padding: 4px 10px;
-  font-size: 0.8rem;
-  border-radius: 6px;
-}
-
 .card-header-flex {
   display: flex;
   flex-wrap: wrap;
@@ -422,13 +444,22 @@ input, select {
   cursor: pointer;
 }
 
-.adv-fields {
+.adv-fields,
+.formula-box {
   border: 1px dashed var(--border);
   border-radius: 10px;
   padding: 8px 12px;
 }
 
-.adv-fields summary {
+.formula-box {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  background: var(--bg);
+}
+
+.adv-fields summary,
+.formula-box summary {
   cursor: pointer;
   font-size: 0.88rem;
   color: var(--muted);
@@ -440,22 +471,6 @@ input, select {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
   margin-bottom: 16px;
-}
-
-/* ===== 第 3 步新增：投資、外幣、分期試算與公式折疊樣式 ===== */
-.formula-box {
-  margin-top: 8px;
-  font-size: 0.85rem;
-  color: var(--muted);
-  background: var(--bg);
-  border: 1px dashed var(--border);
-  border-radius: 8px;
-  padding: 8px 10px;
-}
-
-.formula-box summary {
-  cursor: pointer;
-  font-weight: 600;
 }
 
 .inline-form-grid {
@@ -494,6 +509,21 @@ input, select {
 
 .section-gap {
   margin-bottom: 16px;
+}
+
+.auth-banner {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+}
+
+.auth-banner.error {
+  border-color: #fecaca;
+  background: #fef2f2;
+  color: #b91c1c;
 }
 
 @media (max-width: 768px) {
