@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>個人金融與資產管理系統</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <!-- 桌機版左側導覽欄 -->
+    <aside class="sidebar">
+      <div class="brand">
+        <h1>資產管家</h1>
+        <p class="subtitle">個人金融與資產管理</p>
+      </div>
+      <nav class="nav-links" aria-label="主導覽">
+        <a href="#/" class="nav-item" data-route="/">首頁</a>
+        <a href="#/transactions" class="nav-item" data-route="/transactions">記帳</a>
+        <a href="#/accounts" class="nav-item" data-route="/accounts">資產</a>
+        <a href="#/portfolio" class="nav-item" data-route="/portfolio">投資</a>
+        <a href="#/settings" class="nav-item" data-route="/settings">更多</a>
+      </nav>
+      <div class="sidebar-footer">
+        <button type="button" id="btnToggleTheme" class="btn btn-outline">切換深淺色</button>
+      </div>
+    </aside>
+
+    <!-- 主內容區 -->
+    <div class="main-wrap">
+      <header class="top-bar">
+        <h2 id="pageTitle">首頁儀表板</h2>
+        <div class="top-actions">
+          <span class="status-badge">v1.0 MVP 骨架（本機模式）</span>
+          <a href="#/login" class="btn btn-outline btn-sm">登入</a>
+        </div>
+      </header>
+
+      <main id="appView" class="container">
+        <!-- 由 app.js 依 Hash Router 動態渲染 -->
+      </main>
+
+      <footer class="app-footer">
+        <p>本系統僅提供記帳與試算工具，不提供個股買賣建議。本站不會主動聯繫您要求匯款。</p>
+      </footer>
+    </div>
+  </div>
+
+  <!-- 手機版底部導覽列 -->
+  <nav class="bottom-nav" aria-label="手機導覽">
+    <a href="#/" class="bottom-item" data-route="/">首頁</a>
+    <a href="#/transactions" class="bottom-item" data-route="/transactions">記帳</a>
+    <a href="#/accounts" class="bottom-item" data-route="/accounts">資產</a>
+    <a href="#/portfolio" class="bottom-item" data-route="/portfolio">投資</a>
+    <a href="#/settings" class="bottom-item" data-route="/settings">更多</a>
+  </nav>
+
+  <!-- 全域常駐「＋」記帳按鈕 -->
+  <button type="button" id="fabAdd" class="fab" aria-label="快速記帳">＋</button>
+
+  <!-- 快速記帳彈出面板（第 1 步先做外殼，第 2 步接上資料寫入） -->
+  <div id="quickModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle">快速記帳（第 2 步實作）</h3>
+        <button type="button" id="btnCloseModal" class="btn-icon" aria-label="關閉">✕</button>
+      </div>
+      <p class="hint-text">第 1 步已完成彈出面板與自動聚焦金額欄骨架，下一步會串接完整記帳與 8 筆測試資料。</p>
+      <div class="form-stack" style="margin-top: 12px;">
+        <label>金額（必填）
+          <input type="number" id="quickAmount" placeholder="例如：1350" />
+        </label>
+        <label>類別（必填）
+          <select id="quickCategory">
+            <option value="餐飲">餐飲</option>
+            <option value="交通">交通</option>
+            <option value="房租">房租</option>
+            <option value="薪資">薪資</option>
+            <option value="其他">其他</option>
+          </select>
+        </label>
+        <button type="button" id="btnQuickClose" class="btn btn-primary">關閉預覽</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
