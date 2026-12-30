@@ -462,3 +462,63 @@ input, select {
     grid-template-columns: 1fr;
   }
 }
+/* ===== 第 3 步新增：投資、外幣、分期試算與公式折疊樣式 ===== */
+.formula-box {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  background: var(--bg);
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.formula-box summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.inline-form-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  align-items: end;
+}
+
+.currency-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.rate-pill {
+  display: inline-block;
+  font-size: 0.8rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+}
+
+.warn-pill {
+  display: inline-block;
+  font-size: 0.8rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+
+.section-gap {
+  margin-bottom: 16px;
+}
+
+@media (max-width: 768px) {
+  .inline-form-grid,
+  .currency-grid {
+    grid-template-columns: 1fr;
+  }
+}
