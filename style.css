@@ -320,21 +320,6 @@ input, select {
   font-size: 1rem;
 }
 
-@media (max-width: 768px) {
-  .sidebar {
-    display: none;
-  }
-  .bottom-nav {
-    display: flex;
-  }
-  .grid-2 {
-    grid-template-columns: 1fr;
-  }
-  .fab {
-    bottom: 74px;
-    right: 16px;
-  }
-}
 /* ===== 第 2 步新增：記帳列表、圖表、篩選與切換樣式 ===== */
 .btn-group {
   display: flex;
@@ -457,11 +442,6 @@ input, select {
   margin-bottom: 16px;
 }
 
-@media (max-width: 768px) {
-  .summary-strip {
-    grid-template-columns: 1fr;
-  }
-}
 /* ===== 第 3 步新增：投資、外幣、分期試算與公式折疊樣式 ===== */
 .formula-box {
   margin-top: 8px;
@@ -517,8 +497,20 @@ input, select {
 }
 
 @media (max-width: 768px) {
+  .sidebar {
+    display: none;
+  }
+  .bottom-nav {
+    display: flex;
+  }
+  .grid-2,
+  .summary-strip,
   .inline-form-grid,
   .currency-grid {
     grid-template-columns: 1fr;
+  }
+  .fab {
+    bottom: 74px;
+    right: 16px;
   }
 }
