@@ -1,4 +1,7 @@
-=====================================================
+// ========================================================
+// 個人金融與資產管理系統 - 第 3 步：投資、外幣、分期試算與總覽
+// 安全守則：所有動態文字皆以 textContent 建立，避免 XSS
+// ========================================================
 
 const STORAGE_TX_KEY = "finance_mvp_transactions_v1";
 const STORAGE_STOCK_KEY = "finance_mvp_stocks_v1";
@@ -589,4 +592,167 @@ function renderAccounts(container) {
   const resultText = createEl("p", { className: "hint-text", style: "margin: 10px 0; font-weight: 600;" }, "");
   const btnRow = createEl("div", { className: "btn-group" });
   const btnAddDebt = createEl("button", { type: "button", className: "btn btn-primary btn-sm" }, "將此筆加入總負債");
-  btnRow.appendChild(btnAddDebt
+  btnRow.appendChild(btnAddDebt);
+  calcCard.appendChild(resultText);
+  calcCard.appendChild(btnRow);
+
+  function updateCalc() {
+    const principal = parseInt(document.getElementById("debtPrincipal").value, 10) || 0;
+    const months = parseInt(document.getElementById("debtMonths").value, 10) || 1;
+    const rate = parseFloat(document.getElementById("debtRate").value) || 0;
+    const res = calcInstallment(principal, months, rate);
+    resultText.textContent = `試算結果：每期應繳 ${fmtTwd(res.monthly)}｜總利息 ${fmtTwd(res.totalInterest)}｜總還款 ${fmtTwd(res.totalPaid)}`;
+    return { principal, months, rate, ...res };
+  }
+
+  ["debtPrincipal", "debtMonths", "debtRate"].forEach((id) =>
+    document.getElementById(id).addEventListener("input", updateCalc)
+  );
+  updateCalc();
+
+  btnAddDebt.addEventListener("click", () => {
+    const title = document.getElementById("debtTitle").value.trim() || "分期負債";
+    const info = updateCalc();
+    if (info.principal <= 0) return;
+    debts.push({
+      id: `d${Date.now()}`,
+      title,
+      principal: info.principal,
+      months: info.months,
+      rate: info.rate,
+      monthly: info.monthly,
+      remainingBalance: info.totalPaid
+    });
+    saveAll();
+    renderRoute();
+  });
+
+  container.appendChild(calcCard);
+
+  // 負債明細
+  const debtListCard = createEl("section", { className: "card" });
+  debtListCard.appendChild(createEl("h3", {}, "目前負債與分期清單"));
+  if (debts.length === 0) {
+    debtListCard.appendChild(createEl("p", { className: "hint-text" }, "目前沒有負債紀錄。"));
+  } else {
+    const wrap = createEl("div", { className: "table-wrap" });
+    const table = createEl("table", { className: "data-table" });
+    const thead = createEl("thead");
+    const hr = createEl("tr");
+    ["項目", "本金", "期數", "年利率", "每期應繳", "剩餘應付總額", "操作"].forEach((h) =>
+      hr.appendChild(createEl("th", {}, h))
+    );
+    thead.appendChild(hr);
+    const tbody = createEl("tbody");
+    debts.forEach((d) => {
+      const tr = createEl("tr");
+      tr.appendChild(createEl("td", {}, d.title));
+      tr.appendChild(createEl("td", {}, fmtTwd(d.principal)));
+      tr.appendChild(createEl("td", {}, `${d.months} 期`));
+      tr.appendChild(createEl("td", {}, `${d.rate}%`));
+      tr.appendChild(createEl("td", {}, fmtTwd(d.monthly)));
+      tr.appendChild(createEl("td", {}, fmtTwd(d.remainingBalance)));
+      const tdOp = createEl("td");
+      const delBtn = createEl("button", { type: "button", className: "btn btn-danger" }, "移除");
+      delBtn.addEventListener("click", () => {
+        debts = debts.filter((x) => x.id !== d.id);
+        saveAll();
+        renderRoute();
+      });
+      tdOp.appendChild(delBtn);
+      tr.appendChild(tdOp);
+      tbody.appendChild(tr);
+    });
+    table.appendChild(thead);
+    table.appendChild(tbody);
+    wrap.appendChild(table);
+    debtListCard.appendChild(wrap);
+  }
+  container.appendChild(debtListCard);
+}
+
+function renderSettings(container) {
+  const card = makeCard("設定與隱私", null, "可在此切換深淺色主題、管理資料，第 4–5 步將加入 Firebase 登入與 CSV/JSON 匯出。");
+  const btn = createEl("button", { type: "button", className: "btn btn-outline", style: "margin-top: 12px;" }, "切換深淺色主題");
+  btn.addEventListener("click", toggleTheme);
+  card.appendChild(btn);
+  container.appendChild(card);
+}
+
+function renderLogin(container) {
+  container.appendChild(
+    makeCard("Google 登入（第 4 步實作）", null, "只使用 Google 帳號登入，不索取任何網銀或券商密碼。第 4 步將串接 Firebase Authentication 與 Firestore 安全規則。")
+  );
+}
+
+function getCurrentRoute() {
+  const raw = window.location.hash.replace(/^#/, "");
+  return ROUTES[raw] ? raw : "/";
+}
+
+function renderRoute() {
+  const routeKey = getCurrentRoute();
+  const route = ROUTES[routeKey];
+  document.getElementById("pageTitle").textContent = route.title;
+
+  const container = document.getElementById("appView");
+  container.replaceChildren();
+  route.render(container);
+
+  document.querySelectorAll("[data-route]").forEach((link) => {
+    link.classList.toggle("active", link.getAttribute("data-route") === routeKey);
+  });
+}
+
+function toggleTheme() {
+  const isDark = document.body.classList.contains("theme-dark");
+  document.body.classList.toggle("theme-dark", !isDark);
+  document.body.classList.toggle("theme-light", isDark);
+  localStorage.setItem("finance_theme", !isDark ? "dark" : "light");
+}
+
+function initTheme() {
+  const saved = localStorage.getItem("finance_theme");
+  if (saved === "dark") document.body.classList.add("theme-dark");
+  if (saved === "light") document.body.classList.add("theme-light");
+}
+
+const modal = document.getElementById("quickModal");
+const quickForm = document.getElementById("quickForm");
+
+function openModal() {
+  document.getElementById("quickDate").value = new Date().toISOString().slice(0, 10);
+  modal.classList.remove("hidden");
+  document.getElementById("quickAmount").focus();
+}
+
+function closeModal() {
+  modal.classList.add("hidden");
+  quickForm.reset();
+}
+
+quickForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const type = quickForm.querySelector('input[name="quickType"]:checked').value;
+  const amount = parseInt(document.getElementById("quickAmount").value, 10);
+  const category = document.getElementById("quickCategory").value;
+  const date = document.getElementById("quickDate").value || new Date().toISOString().slice(0, 10);
+  const title = document.getElementById("quickTitle").value.trim() || category;
+
+  if (!amount || amount <= 0) return;
+
+  transactions.push({ id: `t${Date.now()}`, date, type, category, title, amount });
+  saveAll();
+  closeModal();
+  renderRoute();
+});
+
+document.getElementById("fabAdd").addEventListener("click", openModal);
+document.getElementById("btnCloseModal").addEventListener("click", closeModal);
+document.getElementById("btnQuickClose").addEventListener("click", closeModal);
+document.getElementById("btnToggleTheme").addEventListener("click", toggleTheme);
+
+window.addEventListener("hashchange", renderRoute);
+initTheme();
+renderRoute();
+refreshExchangeRates();
