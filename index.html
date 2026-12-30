@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>個人金融與資產管理系統</title>
   <link rel="stylesheet" href="style.css" />
+  <!-- 圖表套件 Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
 </head>
 <body>
   <div class="app-layout">
@@ -31,7 +33,7 @@
       <header class="top-bar">
         <h2 id="pageTitle">首頁儀表板</h2>
         <div class="top-actions">
-          <span class="status-badge">v1.0 MVP 骨架（本機模式）</span>
+          <span class="status-badge">第 2 步：記帳與報表（本機模式）</span>
           <a href="#/login" class="btn btn-outline btn-sm">登入</a>
         </div>
       </header>
@@ -58,29 +60,59 @@
   <!-- 全域常駐「＋」記帳按鈕 -->
   <button type="button" id="fabAdd" class="fab" aria-label="快速記帳">＋</button>
 
-  <!-- 快速記帳彈出面板（第 1 步先做外殼，第 2 步接上資料寫入） -->
+  <!-- 快速記帳彈出面板（必填 2 欄：金額、類別；進階欄位可選填） -->
   <div id="quickModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-card">
       <div class="modal-header">
-        <h3 id="modalTitle">快速記帳（第 2 步實作）</h3>
+        <h3 id="modalTitle">快速記帳</h3>
         <button type="button" id="btnCloseModal" class="btn-icon" aria-label="關閉">✕</button>
       </div>
-      <p class="hint-text">第 1 步已完成彈出面板與自動聚焦金額欄骨架，下一步會串接完整記帳與 8 筆測試資料。</p>
-      <div class="form-stack" style="margin-top: 12px;">
-        <label>金額（必填）
-          <input type="number" id="quickAmount" placeholder="例如：1350" />
+      <form id="quickForm" class="form-stack" style="margin-top: 10px;">
+        <div class="type-toggle">
+          <label class="radio-pill">
+            <input type="radio" name="quickType" value="expense" checked />
+            <span>支出</span>
+          </label>
+          <label class="radio-pill">
+            <input type="radio" name="quickType" value="income" />
+            <span>收入</span>
+          </label>
+        </div>
+
+        <label>金額（必填，整數）
+          <input type="number" id="quickAmount" min="1" step="1" placeholder="例如：1350" required />
         </label>
+
         <label>類別（必填）
-          <select id="quickCategory">
+          <select id="quickCategory" required>
             <option value="餐飲">餐飲</option>
             <option value="交通">交通</option>
+            <option value="服飾">服飾</option>
+            <option value="娛樂">娛樂</option>
+            <option value="禮品">禮品</option>
             <option value="房租">房租</option>
             <option value="薪資">薪資</option>
             <option value="其他">其他</option>
           </select>
         </label>
-        <button type="button" id="btnQuickClose" class="btn btn-primary">關閉預覽</button>
-      </div>
+
+        <details class="adv-fields">
+          <summary>進階欄位（日期、項目說明）</summary>
+          <div class="form-stack" style="margin-top: 8px;">
+            <label>日期
+              <input type="date" id="quickDate" />
+            </label>
+            <label>項目名稱
+              <input type="text" id="quickTitle" placeholder="例如：聚餐、房租" />
+            </label>
+          </div>
+        </details>
+
+        <div class="btn-group">
+          <button type="submit" class="btn btn-primary" style="flex:1;">儲存紀錄</button>
+          <button type="button" id="btnQuickClose" class="btn btn-outline">取消</button>
+        </div>
+      </form>
     </div>
   </div>
 
